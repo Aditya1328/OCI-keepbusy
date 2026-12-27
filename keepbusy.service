@@ -1,0 +1,12 @@
+[Unit]
+Description=Daytime CPU bursts so Oracle does not see the VM as idle
+After=orb-engine.service
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/keepbusy.py
+CPUSchedulingPolicy=idle
+Nice=19
+CPUQuota=50%
+MemoryMax=50M
+Restart=always
+[Install]
+WantedBy=multi-user.target
