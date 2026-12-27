@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 IST = ZoneInfo("Asia/Kolkata")
 START, END = (1, 40), (5, 20)    # load window, 
 BURST_MIN, EVERY_MIN = 30, 30    # load the whole window, no gaps
-LOAD = 0.40                      # share of each second spent busy during a burst
+LOAD = 0.80                      # share of each second spent busy during a burst
 STEAL_LIMIT, PAUSE = 0.10, 600   # pause 10 min if more than 10% of CPU time is stolen
 
 def in_burst(now):

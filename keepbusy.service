@@ -5,7 +5,7 @@ After=orb-engine.service
 ExecStart=/usr/bin/python3 /usr/local/bin/keepbusy.py
 CPUSchedulingPolicy=idle
 Nice=19
-CPUQuota=50%
+CPUQuota=90%
 MemoryMax=50M
 Restart=always
 [Install]
