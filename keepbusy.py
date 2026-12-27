@@ -1,13 +1,13 @@
 """Short CPU bursts so Oracle does not mark this Always Free VM as idle.
-Only between 05:30 and 17:30 IST (never during trading hours), 10 min of every 30, ~40% CPU.
+Only between 01:40 and 05:20 IST (the bot's quiet window), continuously, ~40% CPU.
 Pauses when the hypervisor steals CPU time."""
 import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Asia/Kolkata")
-START, END = (5, 30), (17, 30)   # load window, IST
-BURST_MIN, EVERY_MIN = 10, 30    # 10 minutes of load every 30 minutes
+START, END = (1, 40), (5, 20)    # load window, 
+BURST_MIN, EVERY_MIN = 30, 30    # load the whole window, no gaps
 LOAD = 0.40                      # share of each second spent busy during a burst
 STEAL_LIMIT, PAUSE = 0.10, 600   # pause 10 min if more than 10% of CPU time is stolen
 
