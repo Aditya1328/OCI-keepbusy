@@ -1,5 +1,5 @@
 [Unit]
-Description=Daytime CPU bursts so Oracle does not see the VM as idle
+Description=Nightly CPU load (1:35-5:25 AM IST) so Oracle does not see the VM as idle
 After=orb-engine.service
 [Service]
 ExecStart=/usr/bin/python3 /usr/local/bin/keepbusy.py
